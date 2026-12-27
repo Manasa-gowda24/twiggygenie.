@@ -1,51 +1,101 @@
 # Twiggy Genie
-Order food from any AI assistant over MCP.
+# ✨ Twiggy Genie – AI-Powered Food Discovery & Ordering Assistant
 
-## Run
-1. Run `scripts/schema.sql` in Postgres (Neon).
-2. `.env.local`: `DATABASE_URL`, `GROQ_API_KEY`
-3. Put the dataset JSON files in `data/`.
-4. `npm install`, `node --env-file=.env.local scripts/seed.mjs`, `npm run dev`
+Twiggy Genie lets users find and order food by chatting or speaking in natural language.
 
-## Test token
-`POST /api/eval/token` with `{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}`
+## 🔗 Links
+| Name | Link | Use |
+|---|---|---|
+| Live app | https://twiggygenie-topaz.vercel.app/ | Open and order food |
+| MCP endpoint | https://twiggygenie-topaz.vercel.app/mcp | For AI assistants (needs token) |
+| Local app | http://localhost:3000 | After running the project on your computer |
 
-## MCP
-Endpoint `/mcp` (Streamable HTTP), header `Authorization: Bearer <token>`.
+## 🚀 Key Features
+- AI food assistant with voice input and voice reply, in multiple languages
+- Restaurant and dish search by budget, diet and spice level
+- Vegetarian, Jain, eggetarian and non-vegetarian support
+- Allergen filtering
+- Cart, order preview, confirmation, tracking and cancellation
+- Signup and login
+- MCP server so other AI assistants can order too
 
-## Tests and evals
-`node --test tests/rules.test.mjs`
-`node scripts/eval.mjs` (app must be running). Results are written to `EVALS.md`.
+## 💻 Technology Stack
+| Area | Technology |
+|---|---|
+| Languages | TypeScript, JavaScript, SQL, CSS |
+| Frontend | Next.js, React, Tailwind CSS |
+| Backend | Node.js, Next.js API routes |
+| AI | Groq (openai/gpt-oss-120b), Vercel AI SDK, MCP |
+| Database | PostgreSQL (Neon) |
+| Deployment | Vercel |
 
-## Known limits
-Evals are single-turn. Order status is simulated from elapsed time.
-# Twiggy Genie
-AI food ordering assistant with chat and voice, also usable over MCP.
+## 🧠 How It Works
+1. The user types or speaks a request.
+2. The AI understands it and calls MCP tools.
+3. Matching restaurants and dishes are shown.
+4. The user adds dishes to the cart.
+5. The user previews and confirms the order.
+6. The order can be tracked.
 
-Live app: https://twiggygenie-topaz.vercel.app/
+## 🗄️ Database Design
+| Table | Purpose |
+|---|---|
+| users | User profiles |
+| tokens | Login tokens (hashed) |
+| restaurants | Restaurant details |
+| dishes | Menu items |
+| cart_items | Cart |
+| previews | Order previews |
+| orders | Orders |
 
-## Setup
-1. Run `scripts/schema.sql` in Postgres (Neon).
-2. Copy `.env.example` to `.env.local` and fill in the values.
-3. Run `npm install`
-4. Run `node --env-file=.env.local scripts/seed.mjs`
-5. Run `npm run dev`
+**Dataset:** 120 restaurants, about 3,000 dishes
 
-## Test login
-Email: <test email>
-Password: <test password>
+## 📂 Project Structure
+```
+app/
+  api/        REST, auth, cart and chat routes
+  mcp/        MCP server
+  page.tsx    Login and chat UI
+lib/          auth, commerce, db, rules
+data/         Dataset
+scripts/      schema, seed, eval
+tests/        Rule tests
+```
 
-## Feature status
-- Working: signup/login, chat ordering, voice, multiple languages, cart, delivery address
-- Limits: search may list dishes above budget, but the chat cart blocks them. Order status is simulated. Evals are single-turn.
+## ⚙️ Setup
+```
+git clone https://github.com/Manasa-gowda24/twiggygenie..git
+cd twiggygenie.
+npm install
+```
+Create `.env.local`:
+```
+DATABASE_URL=your_neon_database_url
+GROQ_API_KEY=your_groq_api_key
+```
+Run `scripts/schema.sql` in Neon, then:
+```
+node --env-file=.env.local scripts/seed.mjs
+npm run dev
+```
 
-## MCP
-Endpoint `/mcp`, header `Authorization: Bearer <token>`.
-Test token: `POST /api/eval/token` with `{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}`
+## 🔑 Test Login
+| Email | Password |
+|---|---|
+| <test email> | <test password> |
 
-## Tests
-`node --test tests/rules.test.mjs`
+## 📌 Project Status
+Developed and deployed.
+Known limits: search may list dishes above budget (the chat cart blocks them), and order tracking is simulated.
 
-## AI usage log
-- <AI tool you built with>: <what it helped with>
-- Claude: budget limit, text cleanup, PIN check, search error fix
+## 🤖 AI Usage Log
+| Tool | What it helped with |
+|---|---|
+| <AI tool you used> | <what it did> |
+| Claude | Budget limit, text cleanup, PIN check, search error fix, documentation |
+
+## 🔮 Future Enhancements
+- Online payments
+- Real-time delivery tracking
+- Restaurant owner dashboard
+- Reviews and better recommendations
