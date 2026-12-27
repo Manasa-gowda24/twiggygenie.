@@ -10,7 +10,7 @@ const dish = z.object({
 const cart = { items: z.array(dish.extend({ qty: z.number() })), total: z.number() };
 const order = { order_id: z.number(), status: z.string(), total: z.number(), eta_minutes: z.number() };
 const id = { order_id: z.number().int() };
-const allergens = z.array(z.string()).optional();
+const allergens = z.array(z.string()).nullish();
 
 const handler = createMcpHandler((server) => {
   // Every tool runs as the user who owns the bearer token.
@@ -31,9 +31,9 @@ const handler = createMcpHandler((server) => {
   }
 
   tool("search_restaurants", "Search open restaurants and safe dishes in the user's city",
-    { query: z.string().optional(), cuisine: z.string().optional(), veg_only: z.boolean().optional(),
-      max_price: z.number().optional(), min_rating: z.number().optional(), max_eta: z.number().optional(),
-      min_spice: z.number().optional(), exclude_allergens: allergens },
+    { query: z.string().nullish(), cuisine: z.string().nullish(), veg_only: z.boolean().nullish(),
+      max_price: z.number().nullish(), min_rating: z.number().nullish(), max_eta: z.number().nullish(),
+      min_spice: z.number().nullish(), exclude_allergens: allergens },
     { restaurants: z.array(z.object({ restaurant_id: z.string(), name: z.string(), cuisine: z.string(),
       rating: z.number(), dishes: z.array(dish) })) },
     (u, a) => shop.search(u, a));
@@ -41,14 +41,14 @@ const handler = createMcpHandler((server) => {
     { restaurant_id: z.string() }, { open: z.boolean(), dishes: z.array(dish) },
     (u, a) => shop.menu(u, a.restaurant_id));
   tool("add_to_cart", "Set a dish quantity (0 removes it). Pass allergens the user mentioned",
-    { dish_id: z.string(), qty: z.number().int().min(0).max(50).default(1), exclude_allergens: allergens },
-    cart, (u, a) => shop.addToCart(u, a.dish_id, a.qty, a.exclude_allergens));
+    { dish_id: z.string(), qty: z.number().int().min(0).max(50).nullish(), exclude_allergens: allergens },
+    cart, (u, a) => shop.addToCart(u, a.dish_id, a.qty??1, a.exclude_allergens??[]));
   tool("view_cart", "Show the cart", {}, cart, (u) => shop.viewCart(u));
   tool("preview_order", "Preview the order. Show it to the user and wait for yes",
     {}, { ...cart, address: z.string(), confirmation_id: z.string(), needs_extra_confirmation: z.boolean() },
     (u) => shop.previewOrder(u));
   tool("place_order", "Place the order only after the user said yes to the preview",
-    { confirmation_id: z.string(), confirmed_total: z.number().optional() }, order,
+    { confirmation_id: z.string(), confirmed_total: z.number().nullish() }, order,
     (u, a) => shop.placeOrder(u, a.confirmation_id, a.confirmed_total));
   tool("track_order", "Order status", id, order, (u, a) => shop.trackOrder(u, a.order_id));
   tool("cancel_order", "Cancel an order not yet being prepared", id,
