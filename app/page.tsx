@@ -55,7 +55,7 @@ function Login({ done }: { done: (t: string) => void }) {
       <input name="password" type="password" placeholder="Password (8+ characters)" required className={box} />
       {signup && (
         <>
-          <input name="address" placeholder="Address" required className={box} />
+          <input name="address" placeholder="House no, street, area, PIN code" pattern=".*\d{6}.*" title="Include your 6-digit PIN code" required className={box} />
           <select name="city" className={box}>
             {["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"].map((c) => (
               <option key={c} className="text-black">{c}</option>
@@ -118,7 +118,7 @@ function Chat({ token, logout }: { token: string; logout: () => void }) {
   useEffect(() => {
     const last = messages.at(-1);
     if (!voice || busy || last?.role !== "assistant") return;
-    const text = last.parts.map((p: any) => (p.type === "text" ? p.text : "")).join(" ");
+    const text = last.parts.map((p: any) => (p.type === "text" ? p.text : "")).join(" ").replace(/\*/g, "");
     speechSynthesis.cancel();
     speechSynthesis.speak(new SpeechSynthesisUtterance(text));
   }, [busy]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -156,7 +156,7 @@ function Chat({ token, logout }: { token: string; logout: () => void }) {
         {messages.map((m) => (
           <div key={m.id} className={`rounded-2xl p-3 shadow-sm ${m.role === "user" ? "ml-12 bg-orange-600 text-white" : "mr-4 border border-zinc-800 bg-zinc-900"}`}>
             {m.parts.map((p: any, i) => {
-              if (p.type === "text") return <p key={i} className="whitespace-pre-wrap">{p.text}</p>;
+              if (p.type === "text") return <p key={i} className="whitespace-pre-wrap">{p.text.replace(/\*\*/g, "")}</p>;
               if (!p.type.includes("tool")) return null;
               const name = p.toolName ?? p.type.replace("tool-", "");
               return (
