@@ -99,3 +99,20 @@ Known limits: search may list dishes above budget (the chat cart blocks them), a
 - Real-time delivery tracking
 - Restaurant owner dashboard
 - Reviews and better recommendations
+## API Endpoints
+| Method | Endpoint | What it does |
+|---|---|---|
+| POST | /api/eval/token | Get a test token |
+| GET | /api/restaurants | Search restaurants |
+| GET | /api/restaurants/{id}/menu | See a menu |
+| POST | /api/cart | Add to cart |
+| POST | /api/preview | Preview order |
+| POST | /api/orders | Place order |
+| GET | /api/orders/{id} | Order status |
+| POST | /api/orders/{id}/cancel | Cancel order |
+| POST | /mcp | For AI assistants |
+
+## MCP Tool Names
+search_restaurants, get_menu, add_to_cart, view_cart, preview_order, place_order, track_order, cancel_order
+
+
