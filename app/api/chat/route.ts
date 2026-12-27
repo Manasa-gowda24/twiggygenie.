@@ -57,3 +57,6 @@ export async function POST(req: Request) {
   });
   return result.toUIMessageStreamResponse({ messageMetadata: ({ part }) => (part.type === "finish" ? { usage: part.totalUsage } : undefined), onError: (e) => (e as Error).message });
 }
+
+// Picks the key out of the setting, even if extra text was pasted with it.
+process.env.GROQ_API_KEY = process.env.GROQ_API_KEY?.match(/gsk_\w+/)?.[0] ?? process.env.GROQ_API_KEY;
